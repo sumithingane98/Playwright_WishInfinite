@@ -1,0 +1,35 @@
+import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv'
+
+
+export default defineConfig({
+  testDir: './tests',
+  fullyParallel: false,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  timeout: 90000,
+  reporter: [
+    ['html', {open:'always'}]
+  ],
+  expect: {
+    timeout: 30000, 
+  },
+
+  use: {
+
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
+  },
+
+  projects: [
+
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'],
+       },
+    }
+
+  ],
+});

@@ -1,0 +1,31 @@
+{
+  "name": "wishinfinite",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test_dev": "cross-env ENV_NAME=dev npx playwright test",
+    "test_demo": "cross-env ENV_NAME=demo npx playwright test",
+    "test_demo_cr": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed",
+    "test_demo_cr_hl": "cross-env ENV_NAME=demo npx playwright test --project=chromium",
+    "test_demo_ui": "cross-env ENV_NAME=demo npx playwright test --ui",
+    "test_demo_cr_tag": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed --grep=@PIM",
+    "test_demo_cr_tag1": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed --grep=@InvalidLogin",
+    "test_demo_cr_tag2": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed --grep=@ValidLogin",
+    "test_demo_cr_lf": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed --last-failed",
+    "test_demo_cr_tag_rerun": "cross-env ENV_NAME=demo npx playwright test --project=chromium --headed --grep=@Rerun"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^26.0.1"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.4.2"
+  }
+}
