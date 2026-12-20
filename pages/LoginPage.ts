@@ -17,7 +17,7 @@ export class LoginPage {
     }
 
     async goToOrangeHrm() {
-        await this.page.goto(process.env.BASE_URL!);
+        await this.page.goto(`${process.env.BASE_URL!}web/index.php/auth/login`);
     }
 
     async loginWebsite(username: string, password: string) {

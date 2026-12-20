@@ -30,8 +30,15 @@ export default defineConfig({
   projects: [
 
     {
+      name: 'Global Setup',
+      testMatch: /.*global-setup\.ts/,
+    },
+
+    {
       name: 'chromium',
+      dependencies: ['Global Setup'],
       use: { ...devices['Desktop Chrome'],
+        storageState: './playwright-auth/auth.json',
        },
     }
 
