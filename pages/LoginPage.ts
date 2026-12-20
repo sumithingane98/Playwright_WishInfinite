@@ -17,7 +17,7 @@ export class LoginPage {
     }
 
     async goToOrangeHrm() {
-        await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+        await this.page.goto(process.env.BASE_URL!);
     }
 
     async loginWebsite(username: string, password: string) {
