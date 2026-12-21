@@ -2,8 +2,25 @@
 import { expect } from '@playwright/test';
 import { test } from '../fixtures/common-fixture';
 
-test('Temp test', async({page, loginPage}) => {
-    
+
+test.beforeEach('Before each test', async ({loginPage}) => {
     await loginPage.goToOrangeHrm();
+    console.log("Before each hook executed...!!!");
+})
+
+test.afterAll('After all tests', async ({userPage}) => {
+    await userPage.logoutFromApplication();
+    console.log("After all tests hook executed...!!!");
+})
+
+test('Temp test 1', async({page, loginPage}) => {
+    
     console.log('Inside temp test', await page.title());
+    console.log('Test 1 executed');
+})
+
+test('Temp test 2', async({page, loginPage}) => {
+    
+    expect(await page.title()).toBe('OrangeHRM');
+    console.log('Test 2 executed');
 })
