@@ -13,8 +13,8 @@ export class UserPage {
     }
 
     async logoutFromApplication() {
-        this.profileIconDropdown.click();
-        this.logoutButton.click();
+       await this.profileIconDropdown.click();
+        await this.logoutButton.click();
     }
 
 }

@@ -1,4 +1,4 @@
-import { test } from '../../fixtures/common-fixture';
+import { test } from '../../fixtures/hooks-fixture';
 import { expect } from '@playwright/test';
 
 test('Global login setup', async ({page, encryptionUtils, loginPage, dashboardPage}) => {
