@@ -17,3 +17,6 @@ export const test = baseTest.extend<HooksFixtureType> ({
         await userPage.logoutFromApplication();
     }
 })
+
+
+export { expect } from '@playwright/test';
