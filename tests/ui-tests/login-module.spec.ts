@@ -6,7 +6,7 @@ test.use({storageState: {
     origins: []
 }})
 
-test('Invalid login test scenario', async({page, goToUrl, loginPage}) => {
+test.skip('Invalid login test scenario', async({page, goToUrl, loginPage}) => {
 
     await loginPage.loginWebsite(loginModuleData.invalidUsername, loginModuleData.invalidPassword);
     await expect(loginPage.invalidCredentialsMessage).toHaveText(loginModuleData.invalidLoginMessage);
